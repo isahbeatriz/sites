@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<!-- Documento HTML5 -->
+
+<html lang="pt-BR">
+<!-- Idioma -->
+
+<head>
+  <!-- Metadados e estilos -->
+  <meta charset="UTF-8">
+  <!-- Codificação -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- Responsivo -->
+  <title>Reservar pedido — Lanchonete Unidade Polo</title>
+  <!-- Título da aba -->
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <!-- Otimização Google Fonts -->
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <!-- Permite requisições de fontes -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <!-- Fonte Poppins -->
+
+  <link rel="stylesheet" href="style.css">
+  <!-- CSS do site -->
+</head>
+
+<body>
+  <!-- Conteúdo -->
+  <header class="topbar">
+    <!-- Barra superior -->
+    <div class="brand">
+      <!-- Marca -->
+      <span class="logo">🍏</span>
+      <!-- Ícone -->
+      <h1 class="site-title">Lanchonete Unidade Polo</h1>
+      <!-- Título -->
+    </div>
+
+    <nav class="nav">
+      <!-- Navegação -->
+      <a class="nav-link" href="index.html">Início</a>
+      <!-- Link -->
+      <a class="nav-link" href="cardapio.html">Cardápio</a>
+      <!-- Link -->
+      <a class="nav-link active" href="pedidos.html">Pedidos</a>
+      <!-- Link ativo -->
+      <a class="nav-link" href="pagamento.html">Pagamento</a>
+      <!-- Link -->
+    </nav>
+  </header>
+
+  <main>
+    <!-- Conteúdo principal -->
+    <section class="page-header fade-in-up">
+      <!-- Cabeçalho da página -->
+      <h2>Reserve seu pedido</h2>
+      <!-- Título -->
+      <p>Preencha seus dados e escolha seu lanche. Seu pedido ficará reservado para retirada.</p>
+      <!-- Descrição -->
+    </section>
+
+    <section class="form-section">
+      <!-- Seção do formulário -->
+      <form id="formPedido" class="card form-card">
+        <!-- Formulário com cartão de estilo -->
+        <div class="form-group">
+          <!-- Grupo de campo -->
+          <label for="nome">Nome</label>
+          <!-- Rótulo do campo -->
+          <input type="text" id="nome" name="nome" placeholder="Seu nome completo" required>
+          <!-- Campo de texto obrigatório -->
+        </div>
+
+        <div class="form-group">
+          <!-- Grupo -->
+          <label for="turma">Turma</label>
+          <!-- Rótulo -->
+          <input type="text" id="turma" name="turma" placeholder="Ex.: 1ºB, 2ºC" required>
+          <!-- Campo de texto obrigatório -->
+        </div>
+
+        <div class="form-group">
+          <!-- Grupo -->
+          <label for="item">Item do cardápio</label>
+          <!-- Rótulo -->
+          <select id="item" name="item" required>
+            <!-- Seleção obrigatória -->
+            <option value="">Selecione um item</option>
+            <!-- Opção vazia inicial -->
+            <option value="Sanduíche Natural|12">Sanduíche Natural — R$ 12,00</option>
+            <!-- Opção com valor contendo nome e preço -->
+            <option value="Salada Colorida|14">Salada Colorida — R$ 14,00</option>
+            <!-- Opção -->
+            <option value="Suco Natural|6">Suco Natural — R$ 6,00</option>
+            <!-- Opção -->
+            <option value="Misto Quente|10">Misto Quente — R$ 10,00</option>
+            <!-- Opção -->
+          </select>
+        </div>
+
+        <div class="form-group">
+          <!-- Grupo -->
+          <label for="obs">Observações</label>
+          <!-- Rótulo -->
+          <textarea id="obs" name="obs" placeholder="Ex.: sem maionese, pouco sal" rows="3"></textarea>
+          <!-- Campo de texto multilinha -->
+        </div>
+
+        <div class="form-actions">
+          <!-- Área de ações do formulário -->
+          <button type="submit" class="btn btn-primary pulse">Reservar pedido</button>
+          <!-- Botão com animação -->
+          <a class="btn btn-outline" href="pagamento.html">Ir para pagamento</a>
+          <!-- Link para página de pagamento -->
+        </div>
+
+        <p id="status" class="status-msg" aria-live="polite"></p>
+        <!-- Mensagem de status para feedback ao usuário -->
+      </form>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <!-- Rodapé -->
+    <div class="footer-content">
+      <!-- Container -->
+      <p><strong>Unidade Polo</strong> — Rua da Educação, 123 — Arapongas/PR</p>
+      <!-- Endereço -->
+      <p>Horários: 07:30–11:30 e 13:30–17:30 | Contato: (43) 0000-0000</p>
+      <!-- Horários e contato -->
+    </div>
+  </footer>
+
+  <script>
+    // Script para salvar a reserva no navegador usando localStorage
+
+    const form = document.getElementById('formPedido');
+    // Obtém o formulário pelo ID
+
+    const statusMsg = document.getElementById('status');
+    // Obtém o parágrafo de status para mostrar mensagens
+
+    form.addEventListener('submit', (e) => {
+      // Adiciona um ouvinte para o evento de envio do formulário
+      e.preventDefault();
+      // Impede o envio padrão (evita recarregar a página)
+
+      const nome = document.getElementById('nome').value.trim();
+      // Pega o valor do campo nome e remove espaços extras
+
+      const turma = document.getElementById('turma').value.trim();
+      // Pega o valor do campo turma
+
+      const itemRaw = document.getElementById('item').value;
+      // Pega o valor selecionado do item (nome|preço)
+
+      const obs = document.getElementById('obs').value.trim();
+      // Pega o valor das observações
+
+      if (!nome || !turma || !itemRaw) {
+        // Valida campos obrigatórios
+        statusMsg.textContent = 'Preencha nome, turma e item para reservar seu pedido.';
+        // Mensagem de erro
+        statusMsg.className = 'status-msg error';
+        // Estilo de erro
+        return;
+        // Interrompe a execução
+      }
+
+      const [itemNome, itemPreco] = itemRaw.split('|');
+      // Separa nome e preço a partir do valor selecionado
+
+      const pedido = { nome, turma, itemNome, itemPreco, obs, reservadoEm: new Date().toISOString() };
+      // Monta um objeto com os dados do pedido e o horário da reserva
+
+      localStorage.setItem('pedidoReservado', JSON.stringify(pedido));
+      // Salva a reserva no armazenamento local do navegador
+
+      statusMsg.textContent = 'Pedido reservado! Você pode ir à página de pagamento quando quiser.';
+      // Mensagem de sucesso ao usuário
+
+      statusMsg.className = 'status-msg success';
+      // Estilo de sucesso
+    });
+  </script>
+  <!-- Fim do script -->
+</body>
+
+</html>

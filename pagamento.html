@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<!-- Documento HTML5 -->
+
+<html lang="pt-BR">
+<!-- Idioma -->
+
+<head>
+  <!-- Metadados -->
+  <meta charset="UTF-8">
+  <!-- Codificação -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- Responsivo -->
+  <title>Pagamento — Lanchonete Unidade Polo</title>
+  <!-- Título da aba -->
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <!-- Otimização Google Fonts -->
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <!-- Permite requisições às fontes -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <!-- Fonte Poppins -->
+
+  <link rel="stylesheet" href="style.css">
+  <!-- Importa estilos -->
+</head>
+
+<body>
+  <!-- Conteúdo -->
+  <header class="topbar">
+    <!-- Barra superior -->
+    <div class="brand">
+      <!-- Marca -->
+      <span class="logo">🍏</span>
+      <!-- Ícone -->
+      <h1 class="site-title">Lanchonete Unidade Polo</h1>
+      <!-- Título -->
+    </div>
+
+    <nav class="nav">
+      <!-- Menu -->
+      <a class="nav-link" href="index.html">Início</a>
+      <!-- Link -->
+      <a class="nav-link" href="cardapio.html">Cardápio</a>
+      <!-- Link -->
+      <a class="nav-link" href="pedidos.html">Pedidos</a>
+      <!-- Link -->
+      <a class="nav-link active" href="pagamento.html">Pagamento</a>
+      <!-- Link ativo -->
+    </nav>
+  </header>
+
+  <main>
+    <!-- Conteúdo principal -->
+    <section class="page-header fade-in-up">
+      <!-- Cabeçalho -->
+      <h2>Pagamento do pedido reservado</h2>
+      <!-- Título -->
+      <p>Confira os dados e selecione a forma de pagamento.</p>
+      <!-- Descrição -->
+    </section>
+
+    <section class="card summary-card">
+      <!-- Cartão com resumo do pedido -->
+      <div id="resumo">
+        <!-- Container para o resumo preenchido via JS -->
+        <p>Carregando seu pedido reservado...</p>
+        <!-- Mensagem inicial -->
+      </div>
+    </section>
+
+    <section class="form-section">
+      <!-- Seção do formulário de pagamento -->
+      <form id="formPagamento" class="card form-card">
+        <!-- Formulário em cartão -->
+        <div class="form-group">
+          <!-- Grupo -->
+          <label for="metodo">Método de pagamento</label>
+          <!-- Rótulo -->
+          <select id="metodo" name="metodo" required>
+            <!-- Seleção obrigatória -->
+            <option value="">Selecione um método</option>
+            <!-- Opção inicial -->
+            <option value="Dinheiro">Dinheiro</option>
+            <!-- Opção -->
+            <option value="Pix">Pix</option>
+            <!-- Opção -->
+            <option value="Cartão">Cartão</option>
+            <!-- Opção -->
+          </select>
+        </div>
+
+        <div class="form-actions">
+          <!-- Ações -->
+          <button type="submit" class="btn btn-primary pulse">Confirmar pagamento</button>
+          <!-- Botão principal -->
+          <a class="btn btn-outline" href="index.html">Voltar ao início</a>
+          <!-- Botão secundário -->
+        </div>
+
+        <p id="statusPay" class="status-msg" aria-live="polite"></p>
+        <!-- Mensagem de status -->
+      </form>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <!-- Rodapé -->
+    <div class="footer-content">
+      <!-- Container -->
+      <p><strong>Unidade Polo</strong> — Rua da Educação, 123 — Arapongas/PR</p>
+      <!-- Endereço -->
+      <p>Horários: 07:30–11:30 e 13:30–17:30 | Contato: (43) 0000-0000</p>
+      <!-- Horários e contato -->
+    </div>
+  </footer>
+
+  <script>
+    // Script para carregar o pedido reservado e simular confirmação de pagamento
+
+    const resumo = document.getElementById('resumo');
+    // Obtém o container do resumo
+
+    const statusPay = document.getElementById('statusPay');
+    // Obtém o parágrafo de status do pagamento
+
+    const formPagamento = document.getElementById('formPagamento');
+    // Obtém o formulário de pagamento
+
+    function carregarPedido() {
+      // Função que busca o pedido reservado no localStorage
+      const data = localStorage.getItem('pedidoReservado');
+      // Lê o item salvo
+      if (!data) {
+        // Caso não exista reserva
+        resumo.innerHTML = '<p class="status-msg error">Nenhum pedido reservado encontrado. Faça sua reserva na página de pedidos.</p>';
+        // Mostra mensagem de erro
+        return;
+        // Sai da função
+      }
+      const pedido = JSON.parse(data);
+      // Converte o texto salvo em objeto
+
+      const total = Number(pedido.itemPreco).toFixed(2);
+      // Calcula o total com duas casas decimais
+
+      resumo.innerHTML = `
+        <!-- Preenche o HTML do resumo com os dados do pedido -->
+        <h3>Resumo do pedido</h3>
+        <p><strong>Nome:</strong> ${pedido.nome}</p>
+        <p><strong>Turma:</strong> ${pedido.turma}</p>
+        <p><strong>Item:</strong> ${pedido.itemNome}</p>
+        <p><strong>Observações:</strong> ${pedido.obs || '—'}</p>
+        <p><strong>Total:</strong> R$ ${total}</p>
+      `;
+      // Insere o conteúdo no container
+    }
+
+    carregarPedido();
+    // Chama a função ao carregar a página
+
+    formPagamento.addEventListener('submit', (e) => {
+      // Ouvinte para o envio do pagamento
+      e.preventDefault();
+      // Impede recarregar a página
+
+      const metodo = document.getElementById('metodo').value;
+      // Obtém o método escolhido
+
+      if (!metodo) {
+        // Validação
+        statusPay.textContent = 'Selecione um método de pagamento para continuar.';
+        // Mensagem de erro
+        statusPay.className = 'status-msg error';
+        // Estilo de erro
+        return;
+        // Sai da função
+      }
+
+      statusPay.textContent = `Pagamento confirmado via ${metodo}. Obrigado!`;
+      // Mensagem de sucesso
+      statusPay.className = 'status-msg success';
+      // Estilo de sucesso
+
+      localStorage.removeItem('pedidoReservado');
+      // Remove a reserva após confirmar pagamento
+    });
+  </script>
+  <!-- Fim do script -->
+</body>
+
+</html>

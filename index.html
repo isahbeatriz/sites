@@ -1,76 +1,123 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="pt-br">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Página do Homem-Aranha</title>
-    <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Collector — Login</title>
+  <link rel="stylesheet" href="./styles.css" />
+  <style>
+    body {
+      background-color: #0d0d0f;
+      color: #d4af37;
+      font-family: 'Segoe UI', sans-serif;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      margin: 0;
+    }
+
+    .login-container {
+      width: 100%;
+      max-width: 420px;
+      padding: 32px;
+      background-color: #111117;
+      border: 1px solid rgba(212,175,55,0.35);
+      border-radius: 16px;
+      box-shadow: 0 10px 40px rgba(212,175,55,0.15);
+      text-align: center;
+    }
+
+    .logo {
+      margin-bottom: 24px;
+    }
+
+    .logo img {
+      width: 80px;
+      height: auto;
+      border: 1px solid rgba(212,175,55,0.5);
+      border-radius: 8px;
+      box-shadow: 0 0 12px rgba(212,175,55,0.3);
+    }
+
+    h1 {
+      font-size: 28px;
+      margin-bottom: 16px;
+      color: #d4af37;
+    }
+
+    label {
+      display: block;
+      text-align: left;
+      margin-top: 16px;
+      font-size: 14px;
+      color: #f4f4f4;
+    }
+
+    input {
+      width: 100%;
+      padding: 12px;
+      margin-top: 6px;
+      border-radius: 8px;
+      border: 1px solid rgba(212,175,55,0.3);
+      background-color: #0d0d0f;
+      color: #f4f4f4;
+    }
+
+    input:focus {
+      outline: none;
+      border-color: #d4af37;
+      box-shadow: 0 0 0 2px rgba(212,175,55,0.2);
+    }
+
+    .btn {
+      margin-top: 24px;
+      width: 100%;
+      padding: 12px;
+      background-color: #d4af37;
+      color: #111;
+      font-weight: bold;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background-color 0.2s ease;
+    }
+
+    .btn:hover {
+      background-color: #efc75e;
+    }
+
+    .register-link {
+      margin-top: 18px;
+      font-size: 14px;
+      color: #d4af37;
+    }
+
+    .register-link a {
+      color: #f7e27a;
+      text-decoration: underline;
+    }
+  </style>
 </head>
 <body>
-    <header>
-        <h1>🕷️ Universo do Homem-Aranha</h1>
-    </header>
+  <div class="login-container">
+    <div class="logo">
+      <img src="logo.png" alt="Logo Collector" />
+    </div>
+    <h1>Login</h1>
+    <form action="home.html" method="get">
+      <label for="username">Usuário</label>
+      <input type="text" id="username" name="username" placeholder="Seu e-mail ou nome de usuário" required />
 
-    <main class="grid-container">
-        <!-- Quadrado 1 -->
-        <div class="card">
-            <a href="https://isahbeatriz.github.io/locadora/index.html" target="_blank">
-                <img src="locadora.jpg" alt="locadora">
-            </a>
-            <p>locadora</p>
-        </div>
+      <label for="password">Senha</label>
+      <input type="password" id="password" name="password" placeholder="••••••••" required />
 
-        <!-- Quadrado 2 -->
-        <div class="card">
-            <a href="https://isahbeatriz.github.io/cafeteria/index.html" target="_blank">
-                <img src="cafeteria.jpg" alt="cafeteria">
-            </a>
-            <p>cafeteria</p>
-        </div>
+      <button type="submit" class="btn">Entrar</button>
+    </form>
 
-        <!-- Quadrado 3 -->
-        <div class="card">
-            <a href="https://isahbeatriz.github.io/transportadora/index.html" target="_blank">
-                <img src="trasnportadora.jpg" alt="transportadora">
-            </a>
-            <p>transportadora</p>
-        </div>
-
-        <!-- Quadrado 4 -->
-        <div class="card">
-            <a href="https://isahbeatriz.github.io/Pizzariaa/index.html?authuser=1" target="_blank">
-                <img src="pizzaria.jpg" alt="Site 4">
-            </a>
-            <p>pizzaria </p>
-        </div>
-
-        <!-- Quadrado 5 -->
-        <div class="card">
-            <a href="COLOQUE_O_LINK_AQUI" target="_blank">
-                <img src="IMAGEM5.jpg" alt="Site 5">
-            </a>
-            <p>Nome do Site 5</p>
-        </div>
-
-        <!-- Quadrado 6 -->
-        <div class="card">
-            <a href="COLOQUE_O_LINK_AQUI" target="_blank">
-                <img src="IMAGEM6.jpg" alt="Site 6">
-            </a>
-            <p>Nome do Site 6</p>
-        </div>
-
-        <!-- Quadrado 7 -->
-        <div class="card">
-            <a href="COLOQUE_O_LINK_AQUI" target="_blank">
-                <img src="IMAGEM7.jpg" alt="Site 7">
-            </a>
-            <p>Nome do Site 7</p>
-        </div>
-    </main>
-
-    <footer>
-        <p>Feito com 🕸️ estilo inspirado no Homem-Aranha</p>
-    </footer>
+    <div class="register-link">
+      Não tem uma conta? <a href="#cadastro">Cadastre-se</a>
+    </div>
+  </div>
 </body>
 </html>
